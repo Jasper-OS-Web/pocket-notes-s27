@@ -1,7 +1,7 @@
 'use strict';
 const ROOT=new URL('./',self.location.href);
 const PREFIX='pocket-notes-s27-';
-const BUILD=PREFIX+'d0d91b502633c';
+const BUILD=PREFIX+'2354975844c1d';
 const asset=(relative='')=>new URL(relative,ROOT).href;
 const core=['','app-icon.png','app.webmanifest'];
 const optional=['seoul-places.gz'];
@@ -10,7 +10,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
  async function put(file){
   const url=asset(file),r=await fetch(url,{cache:'reload',redirect:'error',credentials:'omit'});
   if(!r.ok)throw Error('Unavailable');
-  if(file===''&&!(await r.clone().text()).includes('name="pocket-version" content="d0d91b502633c"'))throw Error('Update pending');
+  if(file===''&&!(await r.clone().text()).includes('name="pocket-version" content="2354975844c1d"'))throw Error('Update pending');
   if(file==='app.webmanifest'&&!(await r.clone().json()).start_url)throw Error('Missing manifest');
   await c.put(url,r)
  }
